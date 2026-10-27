@@ -1,0 +1,14 @@
+{
+  "location_id": 8118,
+  "parameter": "pm25",
+  "units": "\u00b5g/m\u00b3",
+  "sensor_id": 23534,
+  "timezone": "Asia/Kolkata",
+  "frequency": "D",
+  "season": 7,
+  "min_hours": 18,
+  "train_end": "2025-09-02",
+  "validation_start": "2025-09-03",
+  "test_start": "2025-11-02",
+  "cleaning": "negative to missing; timestamp mean; daily >=18 observed hours; training ffill(3) then median"
+}

@@ -1,0 +1,7 @@
+,count
+rows,471353
+bad_timestamps,0
+nonnumeric_values,0
+negative_values,7630
+duplicate_keys,0
+exact_duplicate_rows_without_source,0

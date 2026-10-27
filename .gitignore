@@ -1,0 +1,9 @@
+.venv/
+data/raw/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+.env.*
+!.env.example
+*.zip

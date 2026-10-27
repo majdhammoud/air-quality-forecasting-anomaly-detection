@@ -1,0 +1,10 @@
+numpy
+pandas
+matplotlib
+statsmodels>=0.14
+scikit-learn
+prophet>=1.1
+jupyter
+nbformat
+nbclient
+ipykernel

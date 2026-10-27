@@ -1,0 +1,24 @@
+{
+  "prophet": {
+    "family": "prophet",
+    "changepoint_prior_scale": 0.5
+  },
+  "sarima": {
+    "family": "sarima",
+    "order": [
+      1,
+      1,
+      1
+    ],
+    "seasonal_order": [
+      1,
+      0,
+      0,
+      7
+    ]
+  },
+  "seasonal_naive": {
+    "family": "seasonal_naive",
+    "season": 7
+  }
+}
