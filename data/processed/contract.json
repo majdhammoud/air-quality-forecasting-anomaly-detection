@@ -10,5 +10,5 @@
   "train_end": "2025-09-02",
   "validation_start": "2025-09-03",
   "test_start": "2025-11-02",
-  "cleaning": "negative to missing; timestamp mean; daily >=18 observed hours; training gaps <=3 days linearly interpolated, longer gaps filled with that month's training median"
+  "cleaning": "negative values and 1985 sensor code to missing; timestamp mean; daily >=18 observed hours; training gaps <=3 days linearly interpolated, longer gaps filled with that month's training median"
 }
