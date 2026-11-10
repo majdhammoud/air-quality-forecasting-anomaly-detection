@@ -1,0 +1,8 @@
+detector,flagged_days,flags_in_event_windows
+robust score > 3.0,314,41
+robust score > 3.5,239,35
+robust score > 5.0,117,26
+robust score > 7.0,50,19
+LOF contamination 1%,24,8
+LOF contamination 2%,53,11
+LOF contamination 5%,137,18

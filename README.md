@@ -1,5 +1,7 @@
 # OpenAQ time-series project — three-person workflow
 
+**Part 3 update:** see [PART3_GUIDE.md](PART3_GUIDE.md) (anomaly detection and re-forecasting, branch `feature/anomalies`).
+
 **Part 2 update:** see [PART2_GUIDE.md](PART2_GUIDE.md) for the current annual-seasonal forecasting workflow and executed results on `feature/forecasting`. Notebook 02 now selects models using three historical folds. The original Part 3 final-test outputs and the initial validation report remain historical until Part 3 is rerun with these configurations.
 
 ## Start here
