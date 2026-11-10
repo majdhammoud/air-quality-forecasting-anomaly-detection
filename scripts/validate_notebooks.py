@@ -1,5 +1,6 @@
 """Execute in order using this project's Python; preserve outputs for review."""
 import json
+import argparse
 import os
 from pathlib import Path
 import sys
@@ -15,7 +16,13 @@ kernel.mkdir(parents=True, exist_ok=True)
     'display_name': 'Time series project', 'language': 'python'}))
 os.environ['JUPYTER_PATH'] = str(kernel_root)
 os.environ['MPLBACKEND'] = 'module://matplotlib_inline.backend_inline'
-for path in sorted((root / 'notebooks').glob('*.ipynb')):
+paths = sorted((root / 'notebooks').glob('*.ipynb'))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--notebook', choices=[p.name for p in paths], help='Execute only this notebook')
+args = parser.parse_args()
+if args.notebook:
+    paths = [p for p in paths if p.name == args.notebook]
+for path in paths:
     print('Executing ' + path.name, flush=True)
     nb = nbformat.read(path, as_version=4)
     for cell in nb.cells:

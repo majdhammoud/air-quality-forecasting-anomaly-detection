@@ -1,5 +1,7 @@
 # OpenAQ time-series project — three-person workflow
 
+**Part 2 update:** see [PART2_GUIDE.md](PART2_GUIDE.md) for the current annual-seasonal forecasting workflow and executed results on `feature/forecasting`. Notebook 02 now selects models using three historical folds. The original Part 3 final-test outputs and the initial validation report remain historical until Part 3 is rerun with these configurations.
+
 ## Start here
 
 This workspace contains a real raw dataset and three executable, guided notebooks. The notebooks provide a first implementation and reproducible outputs; each member must develop the interpretation, investigate sensitivity, and defend the choices. Executed outputs are preliminary results, not a finished scientific conclusion.
