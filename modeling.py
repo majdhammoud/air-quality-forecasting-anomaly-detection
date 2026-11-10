@@ -2,10 +2,18 @@
 import numpy as np
 import pandas as pd
 
-def fill_training(y):
+def fill_training(y, short_gap=3):
+    """Gaps of <= short_gap days: linear interpolation. Longer gaps: that calendar month's median.
+    Medians come only from the series passed in (the training prefix), so nothing leaks from the future."""
     if not y.notna().any():
         raise ValueError('No observed training values')
-    return y.ffill(limit=3).fillna(y.median()).asfreq('D')
+    y = y.asfreq('D')
+    missing = y.isna()
+    run_id = (missing != missing.shift()).cumsum()
+    gap_len = missing.groupby(run_id).transform('sum').where(missing, 0)
+    interpolated = y.interpolate(method='time', limit_area='inside')
+    filled = y.where(~(missing & (gap_len <= short_gap)), interpolated)
+    return filled.fillna(y.groupby(y.index.month).transform('median'))
 
 def metrics(actual, prediction):
     pair = pd.concat([actual.rename('actual'), prediction.rename('pred')], axis=1)
