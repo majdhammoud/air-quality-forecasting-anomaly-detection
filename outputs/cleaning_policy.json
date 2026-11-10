@@ -1,1 +1,1 @@
-{"policy": "intersection", "selection": "mean validation RMSE across SARIMA/Prophet"}
+{"policy": "arima_resid", "selection": "mean RMSE across 3 historical folds + validation, SARIMA and Prophet"}

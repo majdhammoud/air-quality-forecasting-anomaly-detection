@@ -1,0 +1,8 @@
+model,stage,MAE_change_%,RMSE_change_%
+prophet,original,0.0,0.0
+prophet,selected_policy,3.7,2.9
+prophet,intersection_experiment,1.1,0.7
+sarima,original,0.0,0.0
+sarima,selected_policy,0.4,1.2
+sarima,intersection_experiment,0.6,0.2
+seasonal_naive,original,0.0,0.0

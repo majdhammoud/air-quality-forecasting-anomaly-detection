@@ -1,0 +1,21 @@
+date,PM2.5,neighbours -2..+2,stat,arima,lof,group
+2017-10-19,166.3,"[135, 149, 166, 622, 237]",True,False,False,statistical only
+2019-05-13,204.0,"[109, 227, 204, 48, 69]",True,False,False,statistical only
+2020-11-05,261.9,"[106, 298, 262, 225, 300]",True,False,False,statistical only
+2022-10-25,193.9,"[116, 179, 194, 127, 161]",True,False,False,statistical only
+2023-11-14,255.6,"[131, 288, 256, 271, 344]",True,False,False,statistical only
+2017-03-09,46.2,"[79, 47, 46, 32, 23]",False,False,True,LOF only
+2018-08-15,34.8,"[21, 35, 35, 30, 25]",False,False,True,LOF only
+2019-08-15,29.3,"[22, 31, 29, 16, 10]",False,False,True,LOF only
+2020-07-15,37.6,"[28, 37, 38, 28, 43]",False,False,True,LOF only
+2023-08-21,31.8,"[36, 30, 32, 28, 19]",False,False,True,LOF only
+2016-12-17,230.5,"[150, 152, 231, 231, 244]",False,True,False,ARIMA residual only
+2018-11-04,84.6,"[190, 145, 85, 341, 165]",False,True,False,ARIMA residual only
+2020-02-25,152.9,"[94, 65, 153, 133, 102]",False,True,False,ARIMA residual only
+2022-01-06,122.1,"[203, 277, 122, 77, 47]",False,True,False,ARIMA residual only
+2024-01-08,278.8,"[197, 194, 279, 160, 192]",False,True,False,ARIMA residual only
+2017-10-20,622.0,"[149, 166, 622, 237, 154]",True,True,True,all three agree
+2017-11-09,531.2,"[585, 558, 531, 401, 357]",True,True,True,all three agree
+2019-01-14,82.7,"[234, 249, 83, 116, 235]",True,True,True,all three agree
+2019-11-04,265.9,"[341, 587, 266, 189, 93]",True,True,True,all three agree
+2024-01-13,464.6,"[222, 204, 465, 392, 205]",True,True,True,all three agree

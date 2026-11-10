@@ -1,0 +1,5 @@
+event,days,max PM2.5,statistical,statistical_log,arima_resid,ml,consensus
+Diwali 2017,7,622.0,3,1,3,2,2
+Nov 2017 smog,10,585.3,7,0,5,3,5
+Nov 2019,23,586.9,17,2,15,3,12
+Nov 2024,20,662.8,8,1,5,3,5
