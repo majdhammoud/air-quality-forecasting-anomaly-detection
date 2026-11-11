@@ -1,8 +1,8 @@
 {
   "selection": "lowest mean RMSE across three historical 60-day folds; MAE tie-breaker",
   "selected_candidates": {
-    "prophet": "prophet_annual_log",
     "sarima": "arima_annual_k6_d0",
+    "prophet": "prophet_annual_log",
     "seasonal_naive": "naive_annual"
   },
   "candidates": {

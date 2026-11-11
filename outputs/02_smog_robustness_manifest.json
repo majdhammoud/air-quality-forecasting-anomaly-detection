@@ -1,0 +1,58 @@
+{
+  "purpose": "post-review robustness; excluded from model selection",
+  "folds": [
+    {
+      "start": "2023-11-01",
+      "end": "2023-12-30",
+      "history_days": 2547,
+      "imputed_days": 613,
+      "observed_targets": 59
+    },
+    {
+      "start": "2024-11-01",
+      "end": "2024-12-30",
+      "history_days": 2913,
+      "imputed_days": 693,
+      "observed_targets": 59
+    }
+  ],
+  "candidates": {
+    "prophet_annual": {
+      "family": "prophet",
+      "changepoint_prior_scale": 0.05,
+      "weekly_seasonality": false,
+      "yearly_seasonality": 10
+    },
+    "prophet_annual_log": {
+      "family": "prophet",
+      "changepoint_prior_scale": 0.05,
+      "weekly_seasonality": false,
+      "yearly_seasonality": 10,
+      "transform": "log1p"
+    },
+    "arima_annual_k6_d0": {
+      "family": "sarima",
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fourier_order": 6,
+      "trend": "c"
+    },
+    "naive_annual": {
+      "family": "seasonal_naive",
+      "season": 365
+    }
+  },
+  "selection_unchanged": true,
+  "test_scored": false,
+  "selected_models_sha256": "ddf82bc2682ca71e7e078e79170527a3747dd45b1b735c517dae143e3cd1bfc1",
+  "series_sha256": "8e3c396c4e19c404ae0f56315d4a25770a2962ca669551fff515f7c6c5d2b8be"
+}
