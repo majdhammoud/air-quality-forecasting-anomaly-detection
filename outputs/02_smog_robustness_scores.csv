@@ -1,0 +1,9 @@
+fold_start,candidate,purpose,MAE,RMSE,n_observed
+2023-11-01,prophet_annual,post-review robustness only,51.19132368219747,63.66890904092998,59
+2023-11-01,prophet_annual_log,post-review robustness only,62.77061912766704,76.26126743666227,59
+2023-11-01,arima_annual_k6_d0,post-review robustness only,53.88371301983507,65.38254896270922,59
+2023-11-01,naive_annual,post-review robustness only,71.60759834242603,90.19691752170556,59
+2024-11-01,prophet_annual,post-review robustness only,70.49370354165809,97.23068312778062,59
+2024-11-01,prophet_annual_log,post-review robustness only,67.6716006975608,100.96267180882819,59
+2024-11-01,arima_annual_k6_d0,post-review robustness only,69.51166672817794,99.16251542850026,59
+2024-11-01,naive_annual,post-review robustness only,86.20434254558482,118.9461177814452,59

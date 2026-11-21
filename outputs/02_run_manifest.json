@@ -1,0 +1,132 @@
+{
+  "selection": "lowest mean RMSE across three historical 60-day folds; MAE tie-breaker",
+  "selected_candidates": {
+    "sarima": "arima_annual_k6_d0",
+    "prophet": "prophet_annual_log",
+    "seasonal_naive": "naive_annual"
+  },
+  "candidates": {
+    "naive_weekly": {
+      "family": "seasonal_naive",
+      "season": 7
+    },
+    "naive_annual": {
+      "family": "seasonal_naive",
+      "season": 365
+    },
+    "sarima_weekly_control": {
+      "family": "sarima",
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        7
+      ]
+    },
+    "arima_annual_k3_d0": {
+      "family": "sarima",
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fourier_order": 3,
+      "trend": "c"
+    },
+    "arima_annual_k6_d0": {
+      "family": "sarima",
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fourier_order": 6,
+      "trend": "c"
+    },
+    "arima_annual_k3_d1": {
+      "family": "sarima",
+      "order": [
+        1,
+        1,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fourier_order": 3
+    },
+    "arima_annual_k3_log": {
+      "family": "sarima",
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fourier_order": 3,
+      "trend": "c",
+      "transform": "log1p"
+    },
+    "prophet_annual": {
+      "family": "prophet",
+      "changepoint_prior_scale": 0.05,
+      "weekly_seasonality": false,
+      "yearly_seasonality": 10
+    },
+    "prophet_annual_log": {
+      "family": "prophet",
+      "changepoint_prior_scale": 0.05,
+      "weekly_seasonality": false,
+      "yearly_seasonality": 10,
+      "transform": "log1p"
+    }
+  },
+  "fold_starts": [
+    "2024-01-01",
+    "2024-07-01",
+    "2025-01-01"
+  ],
+  "series_sha256": "8e3c396c4e19c404ae0f56315d4a25770a2962ca669551fff515f7c6c5d2b8be",
+  "contract": {
+    "location_id": 8118,
+    "parameter": "pm25",
+    "units": "\u00b5g/m\u00b3",
+    "sensor_id": 23534,
+    "timezone": "Asia/Kolkata",
+    "frequency": "D",
+    "season": 7,
+    "min_hours": 18,
+    "train_end": "2025-09-02",
+    "validation_start": "2025-09-03",
+    "test_start": "2025-11-02",
+    "cleaning": "negative values and 1985 sensor code to missing; timestamp mean; daily >=18 observed hours; training gaps <=3 days linearly interpolated, longer gaps filled with that month's training median"
+  },
+  "test_scored": false,
+  "log_inverse": "expm1, no mean bias correction",
+  "part1_dependency": "33bd6cb; feature/decomposition includes feature/data-cleaning"
+}
