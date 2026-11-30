@@ -2,7 +2,7 @@
 
 **Part 3 update:** see [PART3_GUIDE.md](PART3_GUIDE.md) (anomaly detection and re-forecasting, branch `feature/anomalies`).
 
-**Part 2 update:** see [PART2_GUIDE.md](PART2_GUIDE.md) for the current annual-seasonal forecasting workflow and executed results on `feature/forecasting`. Notebook 02 now selects models using three historical folds. The original Part 3 final-test outputs and the initial validation report remain historical until Part 3 is rerun with these configurations.
+**Part 2 update:** see [Part 2: forecasting and evaluation](#part-2-forecasting-and-evaluation) for the current annual-seasonal forecasting workflow and executed results on `feature/forecasting`. Notebook 02 now selects models using three historical folds. Part 3 has since been rerun with these configurations; the initial validation report remains historical.
 
 ## Start here
 
@@ -87,6 +87,35 @@ The notebooks have ordinary Python 3 metadata. The validation script creates a p
 ### Evaluation rules
 
 Use chronological train → 60-day validation → 60-day test. Daily means require 18 observed hourly bins. Only training values are imputed; missing evaluation targets are excluded. Training-only repair may interpolate within the historical prefix, but it never draws from the forecast horizon. Detect anomalies again on train+validation only after freezing policy. Both models use the same test dates, units and horizons. AIC/BIC are not comparable across Prophet and SARIMA or across different cleaned responses. The first run uses one validation block: strengthen claims with expanding-window validation before the final presentation.
+
+
+## Part 2: forecasting and evaluation
+
+Notebook `notebooks/02_member_forecasting_and_evaluation.ipynb` compares annual Fourier–ARIMA, yearly Prophet on raw/log scales, and weekly/annual baselines. The shared `forecast(train, dates, spec)` interface keeps Part 3 compatible with annual Fourier phases and inverse transforms.
+
+The original selection uses three expanding-history, 60-day forecasts starting 2024-01-01, 2024-07-01, and 2025-01-01. Imputation is recomputed inside each history; missing evaluation targets are excluded. The **top four candidates are practically tied (mean RMSE 44.15–45.67 µg/m³)**, with a 1.52-point spread much smaller than fold variability. This is not a formal equivalence test or evidence of one clear winner.
+
+| Frozen model / reference | Original mean fold RMSE | Separate validation MAE | Separate validation RMSE |
+|---|---:|---:|---:|
+| Annual Fourier–ARIMA, K=6, ARIMA(1,0,0) | 44.15 | 18.52 | 26.90 |
+| Yearly Prophet, log1p | 45.49 | 14.02 | 23.62 |
+| Annual naive, 365-day lag | 71.56 | 20.96 | 28.31 |
+| Weekly naive, 7-day lag | 74.18 | 40.63 | 61.67 |
+
+Errors are in µg/m³; the separate validation block has 57 observed targets. A log-ARIMA candidate failed convergence in one original fold and was excluded. Selected ARIMA residuals remain autocorrelated, and its nominal 80% interval covers 96.5% of the observed validation targets. About 22% of training days are imputed. The inherited 1985-value interpretation needs provider evidence; log inverse forecasts are median-style, not bias-corrected means.
+
+**Smog-season robustness:** the original selection folds omit November–December. Two additional 60-day folds starting 2023-11-01 and 2024-11-01 compare raw/log Prophet and the frozen ARIMA/annual baseline. These are explicitly post-review, post-test-exposure robustness checks, not additional selection folds. Log-Prophet has higher RMSE than raw Prophet in both smog-season windows: 76.26 vs 63.67 in 2023 and 100.96 vs 97.23 in 2024 (59 observed days each). Its small original average advantage therefore does not generalize to winter RMSE; in 2024 its MAE is nevertheless lower. See `outputs/02_smog_robustness_scores.csv`, the associated forecasts/manifest, and `02_smog_robustness.png` for reproducible results. The selected models remain unchanged, and no new test scoring is performed.
+
+Run only Part 2 from the repository folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe scripts/validate_notebooks.py --notebook 02_member_forecasting_and_evaluation.ipynb
+```
+
+Part 3 consumes `modeling.py`, `outputs/selected_models.json`, and the unchanged Part 1 series/contract. Use the current output manifests to distinguish original selection, separate validation, and post-review robustness. Avoid using the existing legacy final-test tables as updated Part 2 results. The legacy test has already been exposed; do not retune against it. Historical folds also inherit a preprocessing policy chosen on the full training period, so they are development evidence rather than an independent test of the entire pipeline.
+
+Keep work on `feature/forecasting` and review it through a PR into `dev`; do not push directly to `dev` or `main`. The branch includes Part 1 commit `33bd6cb`, so its PR diff includes those dependencies until they are merged into `dev`. Do not run `scripts/build_notebooks.py`: it overwrites current notebooks with the old starter templates.
 
 ## Sources and attribution
 
