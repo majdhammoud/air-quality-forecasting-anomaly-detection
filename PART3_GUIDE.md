@@ -1,5 +1,7 @@
 # Part 3: anomaly detection and re-forecasting
 
+**Owner:** Majd
+
 Notebook: `notebooks/03_member_anomalies_and_reforecasting.ipynb` (branch `feature/anomalies`, built on `feature/forecasting`).
 Inputs: `data/processed/series.csv`, `modeling.py`, `outputs/selected_models.json`.
 
