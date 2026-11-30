@@ -14,7 +14,7 @@ Inputs: `data/processed/series.csv`, `modeling.py`, `outputs/selected_models.jso
 6. Threshold sensitivity (robust score 3-7, LOF contamination 1-5%).
 
 ## Main results (all tables in `outputs/`)
-- Most flags fall in Oct-Nov and Dec-Jan and overlap documented pollution episodes; they are not shown to be sensor errors.
+- Most robust-score and ARIMA-residual flags fall between Oct 25 and Jan 31, and the documented pollution windows contain flags. LOF and the log-scale score are less concentrated there. Without labels, flags are neither confirmed errors nor confirmed real events.
 - Repair changed development RMSE by only -0.6% to -2.5%, inconsistently across windows.
 - On the final test the frozen policy (ARIMA-residual) raised RMSE by 1.2% (SARIMA) and 2.9% (Prophet). Recommendation: do not delete high-PM2.5 days; use the detectors for review only.
 - No labels exist, so no precision/recall is claimed.
