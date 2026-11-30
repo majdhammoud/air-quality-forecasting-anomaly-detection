@@ -28,8 +28,8 @@ SEED = 42
 
 save('01_member_data_and_decomposition.ipynb', [
 md('''
-# Member 1 — Data quality, time-series structure, and decomposition
-**Owner:** replace with name. **Reviewer:** Member 3.
+# Rabeeh — Data quality, time-series structure, and decomposition
+**Owner:** replace with name. **Reviewer:** Majd.
 
 Question: What constitutes a defensible, regular air-quality time series, and what structure can we forecast?
 Own the data dictionary, missingness/duplicate audit, station selection, ADF, ACF/PACF,
@@ -145,16 +145,16 @@ md('''
 - Discuss imputation effects and the limits of a two-sided decomposition (descriptive, not an online detector).
 - Write **three findings with numbers and figure references**, plus one limitation; do not invent conclusions.
 
-**Handoff to Member 2:** series + contract + proposed differencing/seasonality.
-**Review Member 3:** verify that genuine pollution episodes were not casually deleted.
+**Handoff to Amjad:** series + contract + proposed differencing/seasonality.
+**Review Majd:** verify that genuine pollution episodes were not casually deleted.
 **Slides owned:** dataset/use case; cleaning and coverage; stationarity/decomposition.
 **Ready when:** another member can restart and run this notebook and explain every retained/excluded observation rule.
 ''')])
 
 save('02_member_forecasting_and_evaluation.ipynb', [
 md('''
-# Member 2 — Forecasting, model selection, and evaluation
-**Owner:** replace with name. **Reviewer:** Member 1.
+# Amjad — Forecasting, model selection, and evaluation
+**Owner:** replace with name. **Reviewer:** Rabeeh.
 
 Question: Can SARIMA or Prophet beat a seasonal-naive baseline for future daily PM2.5?
 Own model rationale, validation, MAE/RMSE, SARIMA AIC/BIC, residual diagnostics, and forecast plots.
@@ -220,7 +220,7 @@ plt.savefig(OUT / '02_residual_diagnostics.png', dpi=160); plt.show()
 '''),
 md('''
 ## Member work and presentation validation
-- Explain AR/MA/differencing and the seasonal period; tie choices to Member 1's evidence.
+- Explain AR/MA/differencing and the seasonal period; tie choices to Rabeeh's evidence.
 - Explain Prophet's trend, seasonality and changepoints. Distinguish model assumptions from observed findings.
 - Add at least three expanding-window validation folds for stronger claims, keeping the final test locked.
 - Investigate convergence warnings and residual autocorrelation; do not hide failed fits.
@@ -228,16 +228,16 @@ md('''
 - Write a numerical comparison against the naive baseline, including model limitations and forecast uncertainty.
 - Extend forecasts with intervals and assess coverage if time permits.
 
-**Handoff to Member 3:** selected model JSON, evaluation code, validation table.
-**Review Member 1:** verify timestamps, units, seasonality assumptions and split boundaries.
+**Handoff to Majd:** selected model JSON, evaluation code, validation table.
+**Review Rabeeh:** verify timestamps, units, seasonality assumptions and split boundaries.
 **Slides owned:** evaluation design; model explanations; validation comparison/diagnostics.
 **Ready when:** every number has a saved table, the baseline is present, and no test data influenced selection.
 ''')])
 
 save('03_member_anomalies_and_reforecasting.ipynb', [
 md('''
-# Member 3 — Anomaly detection, cleaning impact, and final synthesis
-**Owner:** replace with name. **Reviewer:** Member 2.
+# Majd — Anomaly detection, cleaning impact, and final synthesis
+**Owner:** replace with name. **Reviewer:** Amjad.
 
 Question: Do conservative anomaly-handling rules improve forecasting, and what might they erase?
 Own two detector families (robust residual score + Local Outlier Factor), disagreement analysis,
@@ -369,7 +369,7 @@ md('''
 - Discuss whether cleaning suppresses health-relevant extremes and whether a longer horizon changes conclusions.
 - Write a final recommendation supported by saved tables, with limitations and proposed next steps.
 
-**Review Member 2:** same forecast horizons, unchanged test targets, baseline, convergence and selection discipline.
+**Review Amjad:** same forecast horizons, unchanged test targets, baseline, convergence and selection discipline.
 **Slides owned:** detectors; disagreement examples; before/after results and recommendation.
 **Team acceptance:** each person explains their own methods and one other member's result; all plotted results reproduce.
 ''')])

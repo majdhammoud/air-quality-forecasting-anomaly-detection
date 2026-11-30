@@ -26,32 +26,32 @@ The authoritative working brief is the ZIP's `assignments/2_project.md` (extract
 
 | Requirement in current brief | Owner | Evidence |
 |---|---|---|
-| Data visualization and missing values | Member 1 | Raw audit, coverage plot, explicit cleaning contract |
-| ADF and ACF/PACF | Member 1 | Stationarity table, correlation plots, interpretation |
-| Classical and STL decomposition | Member 1 | Both figures; trend/seasonal/residual explanation |
-| ARIMA/SARIMA and Prophet | Member 2 | Candidate selection, saved configurations, explanations |
-| RMSE, MAE and SARIMA AIC/BIC | Member 2 | Validation scores, residual diagnostics, naive baseline |
-| At least two anomaly methods | Member 3 | Robust residual score and Local Outlier Factor |
-| Anomaly visualization and impact | Member 3 | Flags, disagreements, investigated event examples |
-| Refit both forecasting models after cleaning | Member 3, with Member 2 review | Original/cleaned test comparison on identical targets |
+| Data visualization and missing values | Rabeeh | Raw audit, coverage plot, explicit cleaning contract |
+| ADF and ACF/PACF | Rabeeh | Stationarity table, correlation plots, interpretation |
+| Classical and STL decomposition | Rabeeh | Both figures; trend/seasonal/residual explanation |
+| ARIMA/SARIMA and Prophet | Amjad | Candidate selection, saved configurations, explanations |
+| RMSE, MAE and SARIMA AIC/BIC | Amjad | Validation scores, residual diagnostics, naive baseline |
+| At least two anomaly methods | Majd | Robust residual score and Local Outlier Factor |
+| Anomaly visualization and impact | Majd | Flags, disagreements, investigated event examples |
+| Refit both forecasting models after cleaning | Majd, with Amjad review | Original/cleaned test comparison on identical targets |
 | Slides, GitHub code and README | All three | Reproducible notebooks, this README, presentation checklist |
 
 ## Balanced ownership
 
 | Member | Independent work and depth | Deliverable | Peer review |
 |---|---|---|---|
-| 1 — Data and time-series structure | Provenance, units/timezones, missingness, duplicate policy, stationarity, seasonality and both decompositions | Notebook 01, `series.csv`, `contract.json`, three evidence-backed findings | Reviews anomaly interpretation and plausible real events |
-| 2 — Forecasting and experimental design | Model rationale, seasonal naive, SARIMA/Prophet selection, rolling validation extension, residuals and uncertainty | Notebook 02, selection JSON, validation tables and figures | Reviews data contract and split boundaries |
-| 3 — Anomalies and impact | Statistical/ML detectors, disagreement cases, conservative cleaning, fixed-test reforecasting and conclusions | Notebook 03, flags, impact tables and figures | Reviews metrics, selection discipline and forecast comparison |
+| Rabeeh — Data and time-series structure | Provenance, units/timezones, missingness, duplicate policy, stationarity, seasonality and both decompositions | Notebook 01, `series.csv`, `contract.json`, three evidence-backed findings | Reviews anomaly interpretation and plausible real events |
+| Amjad — Forecasting and experimental design | Model rationale, seasonal naive, SARIMA/Prophet selection, rolling validation extension, residuals and uncertainty | Notebook 02, selection JSON, validation tables and figures | Reviews data contract and split boundaries |
+| Majd — Anomalies and impact | Statistical/ML detectors, disagreement cases, conservative cleaning, fixed-test reforecasting and conclusions | Notebook 03, flags, impact tables and figures | Reviews metrics, selection discipline and forecast comparison |
 
-Each owner writes their own explanations, investigates at least one sensitivity question, and presents their own evidence. Shared code in `modeling.py` keeps evaluation identical and reduces Member 3's duplicated forecasting work. No member is assigned only formatting or slides.
+Each owner writes their own explanations, investigates at least one sensitivity question, and presents their own evidence. Shared code in `modeling.py` keeps evaluation identical and reduces Majd's duplicated forecasting work. No member is assigned only formatting or slides.
 
 ## Suggested workflow (five work sessions)
 
 1. **Align together:** confirm team exception and dataset claim, assign names, agree the target/pollutant, explain raw schema, read the current brief. Set Git branches `member1-data`, `member2-forecasting`, `member3-anomalies` if your team uses branches.
-2. **Freeze the contract:** Member 1 audits and exports the series/splits. In parallel Member 2 prepares model rationale and evaluation design; Member 3 prepares detector rationale and event-review criteria. Review the data contract together before tuning.
-3. **Develop analyses:** Member 1 strengthens coverage/decomposition interpretation. Member 2 runs forecasting and adds rolling validation. Member 3 studies training anomalies using only the training prefix. Freeze model and cleaning choices using validation.
-4. **Integrate once:** Member 3 reruns both model families on original and cleaned history; all members review identical test targets, observed-day counts and model convergence. If a genuine implementation bug changes the experiment, document it; do not iteratively optimize against test outcomes.
+2. **Freeze the contract:** Rabeeh audits and exports the series/splits. In parallel Amjad prepares model rationale and evaluation design; Majd prepares detector rationale and event-review criteria. Review the data contract together before tuning.
+3. **Develop analyses:** Rabeeh strengthens coverage/decomposition interpretation. Amjad runs forecasting and adds rolling validation. Majd studies training anomalies using only the training prefix. Freeze model and cleaning choices using validation.
+4. **Integrate once:** Majd reruns both model families on original and cleaned history; all members review identical test targets, observed-day counts and model convergence. If a genuine implementation bug changes the experiment, document it; do not iteratively optimize against test outcomes.
 5. **Reproduce and rehearse:** restart kernels, run 01 → 02 → 03, review all claims against saved outputs, make slides, and rehearse equal speaking shares. Every member should answer one question about another member's methods.
 
 Dependencies are sequential for the final run, but conceptual work and training-only investigation can happen in parallel.

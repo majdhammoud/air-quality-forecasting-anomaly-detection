@@ -4,15 +4,15 @@ The current project brief does not specify duration. Allocate roughly one third 
 
 | Slide | Owner | Main question | Required evidence |
 |---|---|---|---|
-| 1 | 1 | What are we forecasting and why? | Station, pollutant, units, decision context; concentration vs AQI |
-| 2 | 1 | What did the raw data require us to clean? | Size, missingness/gaps, duplicates, invalid values, coverage threshold |
-| 3 | 1 | What time-series structure exists? | ADF caveat, ACF/PACF, classical/STL findings |
-| 4 | 2 | How did we avoid optimistic evaluation? | Chronological split, horizon, naive baseline, validation/test distinction |
-| 5 | 2 | Why these forecasting models? | SARIMA orders; Prophet components and assumptions |
-| 6 | 2 | How well did they forecast? | Validation MAE/RMSE, SARIMA AIC/BIC, residual diagnostics |
-| 7 | 3 | What counts as a suspicious observation? | Both detectors, features/thresholds, anomaly plot |
-| 8 | 3 | Where do the detectors disagree? | Investigated examples; plausible real events vs faults |
-| 9 | 3 | Did cleaning help? | Same-test before/after MAE/RMSE, unchanged target evidence |
+| 1 | Rabeeh | What are we forecasting and why? | Station, pollutant, units, decision context; concentration vs AQI |
+| 2 | Rabeeh | What did the raw data require us to clean? | Size, missingness/gaps, duplicates, invalid values, coverage threshold |
+| 3 | Rabeeh | What time-series structure exists? | ADF caveat, ACF/PACF, classical/STL findings |
+| 4 | Amjad | How did we avoid optimistic evaluation? | Chronological split, horizon, naive baseline, validation/test distinction |
+| 5 | Amjad | Why these forecasting models? | SARIMA orders; Prophet components and assumptions |
+| 6 | Amjad | How well did they forecast? | Validation MAE/RMSE, SARIMA AIC/BIC, residual diagnostics |
+| 7 | Majd | What counts as a suspicious observation? | Both detectors, features/thresholds, anomaly plot |
+| 8 | Majd | Where do the detectors disagree? | Investigated examples; plausible real events vs faults |
+| 9 | Majd | Did cleaning help? | Same-test before/after MAE/RMSE, unchanged target evidence |
 | 10 | All | What should we recommend? | Supported recommendation, limitations, next steps, attribution |
 
 ## Acceptance checklist
@@ -37,10 +37,10 @@ The current project brief does not specify duration. Allocate roughly one third 
 
 ## Rehearsal questions
 
-Member 1: Why use daily rather than hourly data? Why 18 hours? Does the weekly period fit the evidence? How much was imputed?
+Rabeeh: Why use daily rather than hourly data? Why 18 hours? Does the weekly period fit the evidence? How much was imputed?
 
-Member 2: What does differencing do? Why do we need a naive baseline? When is AIC/BIC comparison meaningful? Are the residuals still predictable?
+Amjad: What does differencing do? Why do we need a naive baseline? When is AIC/BIC comparison meaningful? Are the residuals still predictable?
 
-Member 3: Why these features and thresholds? How do we distinguish bad sensors from true pollution? What happens if cleaning worsens forecasts? Which target values remained untouched?
+Majd: Why these features and thresholds? How do we distinguish bad sensors from true pollution? What happens if cleaning worsens forecasts? Which target values remained untouched?
 
 All: What would change with a different station, pollutant or forecast horizon? What conclusion is strongest, and what evidence is still missing?
