@@ -1,3 +1,15 @@
+# Air-quality forecasting and anomaly detection (OpenAQ)
+
+Forecasting daily PM2.5 pollution in New Delhi (OpenAQ data, 2016–2025) with SARIMA and Prophet, and testing whether cleaning anomalies from the history improves forecasts.
+
+**Team project** (EPITA MSc AI Systems, time-series course): Rabeeh Abou Ismail, Amjad Bsat, Majd Hammoud.
+
+**My part: anomaly detection.** I built 4 detectors and 6 repair policies for flagged values, then re-ran the forecasts to measure how each policy changed accuracy. The best policy did **not** improve the forecasts (RMSE rose 1.2% for SARIMA and 2.9% for Prophet), which suggests many flagged "anomalies" were real pollution peaks rather than sensor errors.
+
+Original team repository: private.
+
+---
+
 # OpenAQ time-series project — three-person workflow
 
 **Part 3 update:** see [PART3_GUIDE.md](PART3_GUIDE.md) (anomaly detection and re-forecasting, branch `feature/anomalies`).
